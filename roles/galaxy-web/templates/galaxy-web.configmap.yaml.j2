@@ -107,6 +107,7 @@ data:
             # The default client_max_body_size is 1m. Clients uploading
             # files larger than this will need to chunk said files.
             client_max_body_size {{ nginx_client_max_body_size }};
+            {{ nginx_conf_additional_config | default('') }}
 
             # HSTS (ngx_http_headers_module is required) (15768000 seconds = 6 months)
             add_header Strict-Transport-Security max-age=15768000 always;
