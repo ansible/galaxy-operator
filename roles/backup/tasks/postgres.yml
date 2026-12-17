@@ -25,7 +25,7 @@
 
 - name: Precreate file for database dump
   k8s_exec:
-    namespace: "{{ backup_pvc_namespace}}"
+    namespace: "{{ ansible_operator_meta.namespace }}"
     pod: "{{ ansible_operator_meta.name }}-db-management"
     command: >-
       touch {{ _backup_dir }}/pulp.db
@@ -45,7 +45,7 @@
 
 - name: Write pg_dump to backup on PVC
   k8s_exec:
-    namespace: "{{ backup_pvc_namespace }}"
+    namespace: "{{ ansible_operator_meta.namespace }}"
     pod: "{{ ansible_operator_meta.name }}-db-management"
     command: |
       bash -c "

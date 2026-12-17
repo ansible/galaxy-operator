@@ -44,7 +44,7 @@ spec:
                   description: Name of the PVC to be used for storing the backup
                   type: string
                 backup_pvc_namespace:
-                  description: Namespace PVC is in (Deprecated)
+                  description: (Deprecated) This field is ignored. The backup PVC and management pod are always created in the namespace of this custom resource.
                   type: string
                 backup_storage_requirements:
                   description: Storage requirements for the backup

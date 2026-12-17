@@ -40,7 +40,6 @@
 - name: Set backup facts
   set_fact:
     backup_pvc: "{{ this_backup['resources'][0]['status']['backupClaim'] }}"
-    backup_pvc_namespace: "{{ this_backup['resources'][0]['status']['backupNamespace'] }}"
     backup_dir: "{{ this_backup['resources'][0]['status']['backupDirectory'] }}"
     storage_type: "{{ this_backup['resources'][0]['status']['deploymentStorageType'] }}"
     admin_password_name: "{{ this_backup['resources'][0]['status']['adminPasswordSecret'] }}"
@@ -127,7 +126,6 @@
   when:
     - deployment_name is not defined
     - backup_pvc is not defined
-    - backup_pvc_namespace is not defined
     - backup_dir is not defined
     - storage_type is not defined
 
@@ -136,7 +134,7 @@
   k8s_info:
     name: "{{ backup_pvc }}"
     kind: PersistentVolumeClaim
-    namespace: "{{ backup_pvc_namespace }}"
+    namespace: "{{ ansible_operator_meta.namespace }}"
   register: provided_pvc
   when:
     - backup_pvc != ''
@@ -162,7 +160,7 @@
     name: "{{ ansible_operator_meta.name }}-db-management"
     kind: Pod
     api_version: v1
-    namespace: "{{ backup_pvc_namespace }}"
+    namespace: "{{ ansible_operator_meta.namespace }}"
     state: absent
     force: true
     wait: true
@@ -205,7 +203,7 @@
 
 - name: Check to make sure backup directory exists on PVC
   k8s_exec:
-    namespace: "{{ backup_pvc_namespace}}"
+    namespace: "{{ ansible_operator_meta.namespace }}"
     pod: "{{ ansible_operator_meta.name }}-db-management"
     command: >-
       bash -c "stat {{ backup_dir }}"
