@@ -45,7 +45,7 @@
     name: "{{ ansible_operator_meta.name }}"
     namespace: "{{ ansible_operator_meta.namespace }}"
     status:
-      backupNamespace: "{{ backup_pvc_namespace }}"
+      backupNamespace: "{{ ansible_operator_meta.namespace }}"
   when: backup_complete is defined
 
 - name: Update backup PostgreSQL status
