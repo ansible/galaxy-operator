@@ -72,7 +72,7 @@
             ownerReferences: null
       no_log: "{{ no_log }}"
 
-  when: not _db_fields_encryption_secret['resources'] | default([]) | length
+  when: not _db_fields_encryption_secret['resources'] | default([]) | length > 0
 
 - name: Retrieve db_fields_encryption_key Secret
   k8s_info:

@@ -15,7 +15,7 @@
       migrantDatabaseConfigurationSecret: "{{ postgres_migrated_from_secret }}"
   when:
     - postgres_migrated_from_secret is defined
-    - postgres_migrated_from_secret | length
+    - postgres_migrated_from_secret | length > 0
 
 # This signifies that the PostgreSQL upgrade is complete and the version it was upgraded to
 - name: Update upgradedPostgresVersion status

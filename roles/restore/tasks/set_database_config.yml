@@ -6,7 +6,7 @@
     name: '{{ db_secret_name }}'
   register: pg_config
   no_log: "{{ no_log }}"
-  until: pg_config['resources'] | length
+  until: pg_config['resources'] | length > 0
   delay: 10
   retries: 60
 

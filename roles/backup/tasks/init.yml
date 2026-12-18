@@ -98,70 +98,70 @@
     admin_password_secret: "{{ status['adminPasswordSecret'] }}"
   when:
     - status['adminPasswordSecret'] is defined
-    - status['adminPasswordSecret'] | length
+    - status['adminPasswordSecret'] | length > 0
 
 - name: Set galaxy database configuration secret if found
   set_fact:
     postgres_configuration_secret: "{{ status['databaseConfigurationSecret'] }}"
   when:
     - status['databaseConfigurationSecret'] is defined
-    - status['databaseConfigurationSecret'] | length
+    - status['databaseConfigurationSecret'] | length > 0
 
 - name: Set galaxy storage type if found
   set_fact:
     storage_type: "{{ status['storageType'] }}"
   when:
     - status['storageType'] is defined
-    - status['storageType'] | length
+    - status['storageType'] | length > 0
 
 - name: Set galaxy file storage claim if found
   set_fact:
     storage_claim: "{{ status['storagePersistentVolumeClaim'] }}"
   when:
     - status['storagePersistentVolumeClaim'] is defined
-    - status['storagePersistentVolumeClaim'] | length
+    - status['storagePersistentVolumeClaim'] | length > 0
 
 - name: Set galaxy object storage secret if found
   set_fact:
     storage_secret: "{{ status['storageSecret'] }}"
   when:
     - status['storageSecret'] is defined
-    - status['storageSecret'] | length
+    - status['storageSecret'] | length > 0
 
 - name: Set DB fields encryption secret if found
   set_fact:
     db_fields_encryption_secret: "{{ status['dbFieldsEncryptionSecret'] }}"
   when:
     - status['dbFieldsEncryptionSecret'] is defined
-    - status['dbFieldsEncryptionSecret'] | length
+    - status['dbFieldsEncryptionSecret'] | length > 0
 
 - name: Set secret key secret if found
   set_fact:
     secret_key_secret_name: "{{ status['secretKeySecret'] }}"
   when:
     - status['secretKeySecret'] is defined
-    - status['secretKeySecret'] | length
+    - status['secretKeySecret'] | length > 0
 
 - name: Set galaxy signing secret if found
   set_fact:
     signing_secret: "{{ status['signingSecret'] }}"
   when:
     - status['signingSecret'] is defined
-    - status['signingSecret'] | length
+    - status['signingSecret'] | length > 0
 
 - name: Set container token secret if found
   set_fact:
     container_token_secret: "{{ status['containerTokenSecret'] }}"
   when:
     - status['containerTokenSecret'] is defined
-    - status['containerTokenSecret'] | length
+    - status['containerTokenSecret'] | length > 0
 
 - name: Set SSO secret if found
   set_fact:
     sso_secret: "{{ status['ssoSecret'] }}"
   when:
     - status['ssoSecret'] is defined
-    - status['ssoSecret'] | length
+    - status['ssoSecret'] | length > 0
 
 - name: Get PVC information
   k8s_info:
@@ -178,7 +178,7 @@
     - _storage_claim['resources'][0]['spec'] is defined
     - _storage_claim['resources'][0]['spec']['accessModes'] is defined
     - _storage_claim['resources'][0]['spec']['accessModes'][0] is defined
-    - _storage_claim['resources'][0]['spec']['accessModes'][0] | length
+    - _storage_claim['resources'][0]['spec']['accessModes'][0] | length > 0
 
 - name: Set default postgres image
   set_fact:
@@ -188,7 +188,7 @@
   set_fact:
     _custom_postgres_image: "{{ postgres_image }}:{{ postgres_image_version }}"
   when:
-    - postgres_image | default([]) | length
+    - postgres_image | default([]) | length > 0
     - postgres_image_version is defined and postgres_image_version != ''
 
 - name: Set Postgres image URL
@@ -219,7 +219,7 @@
       - "app.kubernetes.io/instance={{ deployment_type }}-backup-manager-{{ ansible_operator_meta.name }}"
   register: backup_pod_info
   until:
-    - backup_pod_info['resources'] | length
+    - backup_pod_info['resources'] | length > 0
     - backup_pod_info['resources'][0]['status']['phase'] == 'Running'
   retries: 120
   delay: 10

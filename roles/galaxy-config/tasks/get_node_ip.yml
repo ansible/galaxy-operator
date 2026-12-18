@@ -14,7 +14,7 @@
 - name: Set web protocol
   set_fact:
     web_protocol: "https"
-  when: ingress_tls_secret | length
+  when: ingress_tls_secret | length > 0
 
 - name: Set node address for ingress
   set_fact:
@@ -110,11 +110,11 @@
 
 - name: Set content_origin
   set_fact:
-    content_origin_dict: "{ 'content_origin': '{{ content_origin }}', 'ansible_api_hostname': '{{ ansible_api_hostname }}', 'x_pulp_content_host': '{{ content_host }}', 'x_pulp_content_port': '{{ content_port }}' }"
-
-- name: DEBUG Show content_origin_dict
-  debug:
-    msg: "{{ content_origin_dict }}"
+    content_origin_dict:
+      content_origin: "{{ content_origin }}"
+      ansible_api_hostname: "{{ ansible_api_hostname }}"
+      x_pulp_content_host: "{{ content_host }}"
+      x_pulp_content_port: "{{ content_port }}"
 
 - name: merge content_origin with settings
   set_fact:

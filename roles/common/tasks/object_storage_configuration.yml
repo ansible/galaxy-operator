@@ -18,12 +18,12 @@
   when:
     - not is_file_storage
     - object_storage_s3_secret is defined
-    - object_storage_s3_secret | length
+    - object_storage_s3_secret | length > 0
 
 - include_tasks:
     file: azure-storage-configuration.yml
   when:
     - not is_file_storage
     - object_storage_azure_secret is defined
-    - object_storage_azure_secret | length
+    - object_storage_azure_secret | length > 0
 

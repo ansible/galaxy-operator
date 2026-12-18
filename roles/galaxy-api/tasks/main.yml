@@ -49,7 +49,7 @@
 - include_tasks:
     file: container_auth_configuration.yml
   when:
-    - (_container_token_configuration is not defined) or not (_container_token_configuration['resources'] | length)
+    - (_container_token_configuration is not defined) or not (_container_token_configuration['resources'] | length > 0)
 
 - name: Get container token keys
   set_fact:
@@ -59,9 +59,9 @@
   when:
     - _container_token_configuration is defined
     - _container_token_configuration['resources'][0]['data']['tls.crt'] is defined
-    - _container_token_configuration['resources'][0]['data']['tls.crt'] | length
+    - _container_token_configuration['resources'][0]['data']['tls.crt'] | length > 0
     - _container_token_configuration['resources'][0]['data']['tls.key'] is defined
-    - _container_token_configuration['resources'][0]['data']['tls.key'] | length
+    - _container_token_configuration['resources'][0]['data']['tls.key'] | length > 0
 
 - k8s_status:
     api_version: "{{ api_version }}"

@@ -14,7 +14,7 @@
       - status.phase=Running
   register: _api_pod
   until:
-    - "_api_pod['resources'] | length"
+    - "_api_pod['resources'] | length > 0"
     - "_api_pod['resources'][0]['status']['phase'] == 'Running'"
     - "_api_pod['resources'][0]['status']['containerStatuses'][0]['ready'] == true"
   retries: 60

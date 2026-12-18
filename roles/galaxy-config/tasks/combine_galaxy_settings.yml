@@ -40,7 +40,12 @@
 
 - name: Set token_server and other container default settings
   set_fact:
-    token_server_dict: "{ 'token_server': '{{ content_origin }}/token/', 'token_auth_disabled': 'False', 'token_signature_algorithm': 'ES256','public_key_path': '/etc/pulp/keys/container_auth_public_key.pem', 'private_key_path': '/etc/pulp/keys/container_auth_private_key.pem' }"
+    token_server_dict:
+      token_server: "{{ content_origin }}/token/"
+      token_auth_disabled: 'False'
+      token_signature_algorithm: 'ES256'
+      public_key_path: /etc/pulp/keys/container_auth_public_key.pem
+      private_key_path: /etc/pulp/keys/container_auth_private_key.pem
 
 - name: merge token_server with settings
   set_fact:
