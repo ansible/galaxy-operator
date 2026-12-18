@@ -1,4 +1,4 @@
-FROM quay.io/operator-framework/ansible-operator:v1.42.3
+FROM quay.io/chadams/ansible-operator:core2.20.12-spike
 
 ARG DEFAULT_GALAXY_VERSION
 ARG DEFAULT_GALAXY_UI_VERSION
