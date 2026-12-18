@@ -51,21 +51,21 @@
     social_auth_keycloak_key_available: true
   when:
     - _sso_configuration.resources[0].data['social_auth_keycloak_key'] is defined
-    - _sso_configuration.resources[0].data['social_auth_keycloak_key'] | length
+    - _sso_configuration.resources[0].data['social_auth_keycloak_key'] | length > 0
 
 - name: Check if social_auth_keycloak_secret is found
   set_fact:
     social_auth_keycloak_secret_available: true
   when:
     - _sso_configuration.resources[0].data['social_auth_keycloak_secret'] is defined
-    - _sso_configuration.resources[0].data['social_auth_keycloak_secret'] | length
+    - _sso_configuration.resources[0].data['social_auth_keycloak_secret'] | length > 0
 
 - name: Check if social_auth_keycloak_public_key is found
   set_fact:
     social_auth_keycloak_public_key_available: true
   when:
     - _sso_configuration.resources[0].data['social_auth_keycloak_public_key'] is defined
-    - _sso_configuration.resources[0].data['social_auth_keycloak_public_key'] | length
+    - _sso_configuration.resources[0].data['social_auth_keycloak_public_key'] | length > 0
 
 - name: Store social_auth_keycloak_public_key
   set_fact:
@@ -77,56 +77,56 @@
     keycloak_host_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_host'] is defined
-    - _sso_configuration.resources[0].data['keycloak_host'] | length
+    - _sso_configuration.resources[0].data['keycloak_host'] | length > 0
 
 - name: Check if keycloak_protocol is found
   set_fact:
     keycloak_protocol_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_protocol'] is defined
-    - _sso_configuration.resources[0].data['keycloak_protocol'] | length
+    - _sso_configuration.resources[0].data['keycloak_protocol'] | length > 0
 
 - name: Check if keycloak_port is found
   set_fact:
     keycloak_port_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_port'] is defined
-    - _sso_configuration.resources[0].data['keycloak_port'] | length
+    - _sso_configuration.resources[0].data['keycloak_port'] | length > 0
 
 - name: Check if keycloak_realm is found
   set_fact:
     keycloak_realm_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_realm'] is defined
-    - _sso_configuration.resources[0].data['keycloak_realm'] | length
+    - _sso_configuration.resources[0].data['keycloak_realm'] | length > 0
 
 - name: Check if keycloak_admin_role is found
   set_fact:
     keycloak_admin_role_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_admin_role'] is defined
-    - _sso_configuration.resources[0].data['keycloak_admin_role'] | length
+    - _sso_configuration.resources[0].data['keycloak_admin_role'] | length > 0
 
 - name: Check if keycloak_group_token_claim is found
   set_fact:
     keycloak_group_token_claim_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_group_token_claim'] is defined
-    - _sso_configuration.resources[0].data['keycloak_group_token_claim'] | length
+    - _sso_configuration.resources[0].data['keycloak_group_token_claim'] | length > 0
 
 - name: Check if keycloak_role_token_claim is found
   set_fact:
     keycloak_role_token_claim_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_role_token_claim'] is defined
-    - _sso_configuration.resources[0].data['keycloak_role_token_claim'] | length
+    - _sso_configuration.resources[0].data['keycloak_role_token_claim'] | length > 0
 
 - name: Check if keycloak_host_loopback is found
   set_fact:
     keycloak_host_loopback_available: true
   when:
     - _sso_configuration.resources[0].data['keycloak_host_loopback'] is defined
-    - _sso_configuration.resources[0].data['keycloak_host_loopback'] | length
+    - _sso_configuration.resources[0].data['keycloak_host_loopback'] | length > 0
 
 ### Check to make sure all required sso config values are set before proceeding
 - block:

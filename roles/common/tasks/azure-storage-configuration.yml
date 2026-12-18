@@ -54,7 +54,7 @@
   when:
     - azure_secret_data_avaiable
     - _custom_azure_configuration.resources[0].data['azure-account-name'] is defined
-    - _custom_azure_configuration.resources[0].data['azure-account-name'] | length
+    - _custom_azure_configuration.resources[0].data['azure-account-name'] | length > 0
 
 - name: Check if azure-account-key is found
   set_fact:
@@ -62,7 +62,7 @@
   when:
     - azure_secret_data_avaiable
     - _custom_azure_configuration.resources[0].data['azure-account-key'] is defined
-    - _custom_azure_configuration.resources[0].data['azure-account-key'] | length
+    - _custom_azure_configuration.resources[0].data['azure-account-key'] | length > 0
 
 - name: Check if azure-container is found
   set_fact:
@@ -70,7 +70,7 @@
   when:
     - azure_secret_data_avaiable
     - _custom_azure_configuration.resources[0].data['azure-container'] is defined
-    - _custom_azure_configuration.resources[0].data['azure-container'] | length
+    - _custom_azure_configuration.resources[0].data['azure-container'] | length > 0
 
 - block:
   - k8s_status:
@@ -114,7 +114,7 @@
   when:
     - azure_secret_data_avaiable
     - _custom_azure_configuration.resources[0].data['azure-container-path'] is defined
-    - _custom_azure_configuration.resources[0].data['azure-container-path'] | length
+    - _custom_azure_configuration.resources[0].data['azure-container-path'] | length > 0
 
 - name: Add azure connection string to azure settings
   set_fact:
@@ -124,7 +124,7 @@
   when:
     - azure_secret_data_avaiable
     - _custom_azure_configuration.resources[0].data['azure-connection-string'] is defined
-    - _custom_azure_configuration.resources[0].data['azure-connection-string'] | length
+    - _custom_azure_configuration.resources[0].data['azure-connection-string'] | length > 0
 
 - name: Add azure account name azure settings
   set_fact:
@@ -174,7 +174,7 @@
   when:
     - azure_secret_data_avaiable
     - _custom_azure_configuration.resources[0].data['azure-connection-string'] is defined
-    - _custom_azure_configuration.resources[0].data['azure-connection-string'] | length
+    - _custom_azure_configuration.resources[0].data['azure-connection-string'] | length > 0
 
 - name: merge default_azure_settings with settings
   set_fact:

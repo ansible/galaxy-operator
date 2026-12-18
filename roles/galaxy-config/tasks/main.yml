@@ -12,7 +12,7 @@
     file: sso-configuration.yml
   when:
     - sso_secret is defined
-    - sso_secret | length
+    - sso_secret | length > 0
 
 - name: Configure secret key
   include_tasks: secret_key_configuration.yml

@@ -9,7 +9,7 @@
   register: this_backup
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
 
 - name: Surface error to user
   block:
@@ -25,7 +25,7 @@
         msg: "{{ error_msg }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'] | length == 0
     - this_backup['resources'][0] is not defined
     - this_backup['resources'][0]['status'] is not defined
@@ -46,21 +46,21 @@
     db_secret_name: "{{ this_backup['resources'][0]['status']['databaseConfigurationSecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
 
 - name: Set deployment_name from restore.spec or default to backup status
   set_fact:
     deployment_name: "{{ deployment_name | default(this_backup['resources'][0]['status']['deploymentName'], true) }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
 
 - name: Set optional objectstorage backup fact
   set_fact:
     storage_secret: "{{ this_backup['resources'][0]['status']['storageSecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'][0]['status']['storageSecret'] is defined
 
 - name: Set container token secret backup fact
@@ -68,7 +68,7 @@
     container_token_secret: "{{ this_backup['resources'][0]['status']['containerTokenSecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'][0]['status']['containerTokenSecret'] is defined
 
 - name: Set optional DB fields encryption backup fact
@@ -76,7 +76,7 @@
     db_fields_encryption_secret: "{{ this_backup['resources'][0]['status']['dbFieldsEncryptionSecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'][0]['status']['dbFieldsEncryptionSecret'] is defined
 
 - name: Set optional secret key backup fact
@@ -84,7 +84,7 @@
     secret_key_secret_name: "{{ this_backup['resources'][0]['status']['secretKeySecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'][0]['status']['secretKeySecret'] is defined
 
 - name: Set optional galaxy signing backup fact
@@ -92,7 +92,7 @@
     signing_secret: "{{ this_backup['resources'][0]['status']['signingSecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'][0]['status']['signingSecret'] is defined
 
 - name: Set optional container token backup fact
@@ -100,7 +100,7 @@
     container_token_secret: "{{ this_backup['resources'][0]['status']['containerTokenSecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'][0]['status']['containerTokenSecret'] is defined
 
 - name: Set optional sso secret
@@ -108,7 +108,7 @@
     sso_secret: "{{ this_backup['resources'][0]['status']['ssoSecret'] }}"
   when:
     - backup_name is defined
-    - backup_name | length
+    - backup_name | length > 0
     - this_backup['resources'][0]['status']['ssoSecret'] is defined
 
 - name: Surface error to user
@@ -173,7 +173,7 @@
   set_fact:
     _custom_postgres_image: "{{ postgres_image }}:{{ postgres_image_version }}"
   when:
-    - postgres_image | default([]) | length
+    - postgres_image | default([]) | length > 0
     - postgres_image_version is defined and postgres_image_version != ''
 
 - name: Set Postgres image URL
@@ -196,7 +196,7 @@
       - "app.kubernetes.io/instance={{ deployment_type }}-backup-manager-{{ ansible_operator_meta.name }}"
   register: restore_pod_info
   until:
-    - restore_pod_info['resources'] | length
+    - restore_pod_info['resources'] | length > 0
     - restore_pod_info['resources'][0]['status']['phase'] == 'Running'
   retries: 120
   delay: 10

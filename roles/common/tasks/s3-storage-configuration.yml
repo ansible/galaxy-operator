@@ -56,7 +56,7 @@
   when:
     - s3_secret_data_available
     - _custom_s3_configuration.resources[0].data['s3-bucket-name'] is defined
-    - _custom_s3_configuration.resources[0].data['s3-bucket-name'] | length
+    - _custom_s3_configuration.resources[0].data['s3-bucket-name'] | length > 0
 
 - name: Check if s3-region is found
   set_fact:
@@ -64,7 +64,7 @@
   when:
     - s3_secret_data_available
     - _custom_s3_configuration.resources[0].data['s3-region'] is defined
-    - _custom_s3_configuration.resources[0].data['s3-region'] | length
+    - _custom_s3_configuration.resources[0].data['s3-region'] | length > 0
 
 - name: Check if s3-endpoint is found
   set_fact:
@@ -72,7 +72,7 @@
   when:
     - s3_secret_data_available
     - _custom_s3_configuration.resources[0].data['s3-endpoint'] is defined
-    - _custom_s3_configuration.resources[0].data['s3-endpoint'] | length
+    - _custom_s3_configuration.resources[0].data['s3-endpoint'] | length > 0
 
 - block:
   - name: Checking Missing s3 fields in Secret
@@ -104,7 +104,7 @@
   when:
     - s3_secret_data_available
     - _custom_s3_configuration.resources[0].data['s3-access-key-id'] is defined
-    - _custom_s3_configuration.resources[0].data['s3-access-key-id'] | length
+    - _custom_s3_configuration.resources[0].data['s3-access-key-id'] | length > 0
 
 - name: Store s3 secret
   set_fact:
@@ -113,7 +113,7 @@
   when:
     - s3_secret_data_available
     - _custom_s3_configuration.resources[0].data['s3-secret-access-key'] is defined
-    - _custom_s3_configuration.resources[0].data['s3-secret-access-key'] | length
+    - _custom_s3_configuration.resources[0].data['s3-secret-access-key'] | length > 0
 
 - name: Store s3 bucket name
   set_fact:
@@ -125,7 +125,7 @@
   when:
     - s3_secret_data_available
     - _custom_s3_configuration.resources[0].data['s3-bucket-path'] is defined
-    - _custom_s3_configuration.resources[0].data['s3-bucket-path'] | length
+    - _custom_s3_configuration.resources[0].data['s3-bucket-path'] | length > 0
 
 - name: Store s3 region
   set_fact:

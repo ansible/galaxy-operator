@@ -24,7 +24,7 @@
 - name: Set secret key secret name in the CR spec if generated
   set_fact:
     _galaxy: "{{ _galaxy | combine({'secret_key_secret': _secret_key_secret}) }}"
-  when: _secret_key_secret | length
+  when: _secret_key_secret | length > 0
 
 - name: "Set {{ deployment_type }} object"
   set_fact:

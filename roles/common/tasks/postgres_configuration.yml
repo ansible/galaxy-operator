@@ -5,7 +5,7 @@
     name: '{{ postgres_configuration_secret }}'
   register: _custom_pg_config_resources
   no_log: "{{ no_log }}"
-  when: postgres_configuration_secret | length
+  when: postgres_configuration_secret | length > 0
 
 - name: Check for default PostgreSQL configuration
   k8s_info:
@@ -22,7 +22,7 @@
     name: '{{ postgres_migrant_configuration_secret }}'
   register: old_pg_config
   no_log: "{{ no_log }}"
-  when: postgres_migrant_configuration_secret | length
+  when: postgres_migrant_configuration_secret | length > 0
 
 - name: Set proper database name when migrating from old deployment
   set_fact:
@@ -31,11 +31,11 @@
   no_log: "{{ no_log }}"
   when:
     - old_pg_config['resources'] is defined
-    - old_pg_config['resources'] | length
+    - old_pg_config['resources'] | length > 0
 
 - name: Set PostgreSQL configuration
   set_fact:
-    _pg_config: '{{ _custom_pg_config_resources["resources"] | default([]) | length | ternary(_custom_pg_config_resources, _default_pg_config_resources) }}'
+    _pg_config: '{{ (_custom_pg_config_resources["resources"] | default([]) | length > 0) | ternary(_custom_pg_config_resources, _default_pg_config_resources) }}'
   no_log: "{{ no_log }}"
 
 - k8s_status:
@@ -69,7 +69,7 @@
       register: _generated_pg_config_resources
       no_log: "{{ no_log }}"
 
-  when: not _pg_config['resources'] | default([]) | length
+  when: not _pg_config['resources'] | default([]) | length > 0
 
 - name: Record migrant database secret
   set_fact:
@@ -87,7 +87,7 @@
 
 - name: Set PostgreSQL Configuration
   set_fact:
-    pg_config: '{{ _generated_pg_config_resources["resources"] | default([]) | length | ternary(_generated_pg_config_resources, _pg_config) }}'
+    pg_config: '{{ (_generated_pg_config_resources["resources"] | default([]) | length > 0) | ternary(_generated_pg_config_resources, _pg_config) }}'
   no_log: "{{ no_log }}"
 
 - name: Set actual postgres configuration secret used
@@ -113,7 +113,7 @@
   set_fact:
     _custom_postgres_image: "{{ postgres_image }}:{{ postgres_image_version }}"
   when:
-    - postgres_image | default([]) | length
+    - postgres_image | default([]) | length > 0
     - postgres_image_version is defined and postgres_image_version != ''
 
 - name: Set Postgres image URL
