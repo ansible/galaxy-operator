@@ -158,7 +158,7 @@
   when:
     - managed_database
     - (_previous_upgraded_pg_version | default(false)) | ternary(_previous_upgraded_pg_version | int < supported_pg_version, true)
-    - old_postgres_pod | length  # If empty, then old pg pod has been removed and we can assume the upgrade is complete
+    - old_postgres_pod | length > 0  # If empty, then old pg pod has been removed and we can assume the upgrade is complete
 
 - name: Migrate data from old Openshift instance
   import_tasks: migrate_data.yml
