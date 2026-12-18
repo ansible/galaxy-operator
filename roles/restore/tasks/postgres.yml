@@ -15,7 +15,7 @@
           - "app.kubernetes.io/version={{ supported_pg_version }}"
       register: postgres_pod
       until:
-        - "postgres_pod['resources'] | length"
+        - "postgres_pod['resources'] | length > 0 "
         - "postgres_pod['resources'][0]['status']['phase'] == 'Running'"
       delay: 5
       retries: 60
