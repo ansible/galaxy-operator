@@ -49,7 +49,7 @@
 - include_tasks:
     file: container_auth_configuration.yml
   when:
-    - (_container_token_configuration is not defined) or not (_container_token_configuration['resources'] | length)
+    - (_container_token_configuration is not defined) or not (_container_token_configuration['resources'] | length > 0)
 
 - name: Get container token keys
   set_fact:
